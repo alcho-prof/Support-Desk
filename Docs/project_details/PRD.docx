@@ -1,0 +1,168 @@
+Project Title
+Smart Service Desk – AI-Powered Internal Support Portal
+Executive Summary
+Smart Service Desk is a centralized, AI-enhanced internal support platform built as an MVP for a mid-size IT services organization (~300 employees). It replaces fragmented email/manual processes with self-service capabilities (FAQs + RAG-powered knowledge base) and intelligent ticket handling (automatic classification, document summarization, asynchronous messaging).
+Business Goals
+
+Reduce repetitive support tickets by 40–60% through effective self-service
+Cut average first-response time by automating classification and summarization
+Improve agent efficiency by providing context-aware summaries and structured communication
+Centralize knowledge management and user administration
+Deliver a secure, scalable MVP that demonstrates core AI + ticketing value
+
+Target Users
+Internal employees only (controlled environment for MVP)
+Target Users
+Internal employees only (controlled environment for MVP)
+2. Problem Statement
+Employees face frequent IT, HR, and Facilities issues but struggle to find reliable internal information quickly. This leads to:
+
+Repeated tickets for common problems (VPN setup, leave policy, office maintenance)
+Manual routing/classification delays response time
+Unstructured email threads make tracking difficult
+Agents waste time understanding context from attachments or long descriptions
+
+Key Pain Points
+
+No unified self-service entry point
+No automatic ticket triage or priority assignment
+No AI assistance for summarizing uploaded documents
+Support remains reactive and inefficient
+
+3. Solution Overview
+A web-based portal with:
+
+Self-service layer — FAQs + RAG search to deflect tickets
+Ticket engine — Form-based creation with optional document upload
+AI layer — GPT-based classification (category + priority) + document summarization
+Agent workspace — Ticket queue, AI summaries, threaded messaging
+Admin controls — CRUD for users, agents, FAQs, knowledge base
+
+Core Differentiators
+
+RAG-powered knowledge retrieval (ChromaDB vector store)
+Agentic AI for classification & summarization
+Asynchronous, ticket-centric communication
+
+4. Scope (MVP Boundaries)
+In Scope
+
+User registration & role-based login (customer/employee, agent, admin)
+Homepage with FAQ list + RAG search
+Ticket creation with subject, description, file upload (PDF/TXT)
+AI classification (IT/HR/Facilities + High/Medium/Low)
+AI summarization of uploaded documents
+Asynchronous messaging in tickets
+Agent dashboard: queue view, ticket details, AI summary display
+Admin CRUD for users, agents, FAQs, knowledge base documents
+JWT + HTTP-only cookie authentication
+Server-rendered HTML + FastAPI backend
+
+Out of Scope (Post-MVP)
+
+Real-time chat (WebSockets)
+External/B2B client support
+Advanced analytics & reporting
+Mobile app/responsiveness beyond basic
+Fine-tuned models (use prompt-based GPT)
+Multi-language support
+Integrations (Slack, email notifications)
+
+5. User Personas
+Primary Persona – Employee (Customer)
+
+Name: Rahul, Software Engineer
+Needs: Quick answers to VPN, laptop, leave policy questions
+Pain: Searching emails/docs wastes time
+Goal: Self-resolve 70% of issues; easy ticket creation when needed
+
+Secondary Persona – Support Agent
+
+Name: Priya, IT Support Lead
+Needs: Fast context on tickets (summary + classification)
+Pain: Reading long descriptions + attachments
+Goal: Resolve tickets faster with AI assistance
+
+Admin Persona
+
+Name: David, IT Manager
+Needs: Manage users, agents, content easily
+Goal: Keep knowledge base up-to-date and secure
+
+6. Functional Requirements
+6.1 Authentication & Access
+
+Email/password login
+JWT in HTTP-only cookie
+Role-based redirection (customer/agent/admin dashboard)
+RBAC enforcement on all pages
+
+6.2 Self-Service
+
+Homepage displays static FAQs (question-answer list)
+RAG-powered search bar queries knowledge base (ChromaDB)
+"Contact Agent" button redirects to login + ticket creation
+
+6.3 Ticket Creation
+
+Form: subject (255 char), description (rich text), file upload (PDF/TXT ≤ 10 MB)
+On submit: trigger AI classification + summarization
+Store ticket + metadata + summary in DB
+
+6.4 AI Capabilities
+
+Ticket Classification: GPT prompt analyzes description → outputs category (IT/HR/Facilities) + priority (High/Med/Low)
+Document Summarization: On upload → extract text → GPT generates 100–200 word summary highlighting key issues/context
+RAG Search: Chunk + embed KB docs → retrieve top-k → augment GPT prompt for answers
+
+6.5 Agent Experience
+
+Dashboard shows ticket queue (filter by category/priority/status)
+Ticket view displays: subject, description, AI category/priority, AI doc summary, message thread
+Reply box for asynchronous responses
+
+6.6 Admin Experience
+
+CRUD interfaces for:
+Users (activate/deactivate)
+Agents (create + assign department)
+FAQs (question/answer)
+Knowledge Base (upload PDF/TXT + category + title)
+
+
+7. Non-Functional Requirements
+
+Performance: Page load < 3 sec, search < 5 sec
+Security: HTTPS, hashed passwords, role checks on every endpoint
+Scalability: Handle 300 concurrent users (MVP)
+Reliability: 99% uptime, graceful error handling
+Browser Support: Latest Chrome, Firefox, Edge
+Data Privacy: Internal employees only – no external access
+
+8. Success Metrics (MVP)
+
+Ticket deflection rate: ≥ 40% of queries resolved via self-service
+Average ticket resolution time: reduced by ≥ 30%
+Agent satisfaction: ≥ 80% find AI summaries useful (post-MVP survey)
+System uptime: ≥ 99%
+AI accuracy: classification correct ≥ 85% (manual review sample)
+
+9. Assumptions & Dependencies
+Assumptions
+
+All users are internal employees with company email
+GPT API access is available (or equivalent model)
+ChromaDB runs locally/in-container for MVP
+
+Dependencies
+
+FastAPI backend
+ChromaDB vector store
+File storage (local or S3-like)
+GPT model access (OpenAI or open-source alternative)
+
+Risks
+
+AI hallucination in classification/summarization → mitigated by human review loop
+Poor RAG retrieval → requires good chunking + quality KB docs
+Scope creep → strict MVP boundaries enforced
